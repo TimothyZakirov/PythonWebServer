@@ -1,5 +1,6 @@
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 
+
 class HelloWorldHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path == '/':
@@ -20,15 +21,24 @@ class HelloWorldHandler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(b'{"version":"1.0.0"}')
 
-        elif self.path.startswith('/echo'):
-            from urllib.parse import urlparse, parse_qs
-            parsed = urlparse(self.path)
-            query = parse_qs(parsed.query)
+        elif self.path == '/tracking':
             self.send_response(200)
             self.send_header('Content-type', 'application/json')
             self.end_headers()
+            self.wfile.write(
+                b'{"mode":"tracking","message":"Tracking mode test"}'
+            )
 
+        elif self.path.startswith('/echo'):
+            from urllib.parse import urlparse, parse_qs
             import json
+
+            parsed = urlparse(self.path)
+            query = parse_qs(parsed.query)
+
+            self.send_response(200)
+            self.send_header('Content-type', 'application/json')
+            self.end_headers()
             self.wfile.write(json.dumps(query).encode())
 
         else:
@@ -36,9 +46,11 @@ class HelloWorldHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         if self.path == '/uppercase':
-            content_length = int(self.headers.get('Content-Length', 0))
+            content_length = int(
+                self.headers.get('Content-Length', 0)
+            )
             body = self.rfile.read(content_length)
-    
+
             response = body.decode().upper().encode()
 
             self.send_response(200)
@@ -48,5 +60,6 @@ class HelloWorldHandler(SimpleHTTPRequestHandler):
         else:
             self.send_response(404)
             self.end_headers()
-# Medium difficulty test
+
+
 HTTPServer(("", 8080), HelloWorldHandler).serve_forever()
