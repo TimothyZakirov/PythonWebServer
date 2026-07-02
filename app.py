@@ -48,5 +48,5 @@ class HelloWorldHandler(SimpleHTTPRequestHandler):
         else:
             self.send_response(404)
             self.end_headers()
-# Medium difficulty test
+# Medium difficulty test 1
 HTTPServer(("", 8080), HelloWorldHandler).serve_forever()
