@@ -50,3 +50,4 @@ class HelloWorldHandler(SimpleHTTPRequestHandler):
             self.end_headers()
 # Medium difficulty test
 HTTPServer(("", 8080), HelloWorldHandler).serve_forever()
+# Testing Teach Me functionality
